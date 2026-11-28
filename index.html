@@ -1,1 +1,198 @@
-pending
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snack POS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f7f7fb; color: #24202f; font: 16px Arial, sans-serif; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: #f6f0ff; }
+    .login-card, .panel, .product-card { background: white; border-radius: 16px; box-shadow: 0 4px 18px #00000010; }
+    .login-card { width: min(100%, 380px); padding: 30px; box-shadow: 0 12px 40px #6d4aff20; }
+    h1, h2 { color: #6c4cff; }
+    label { display: block; margin: 14px 0; }
+    input { width: 100%; margin-top: 6px; padding: 11px; border: 1px solid #d8d5df; border-radius: 8px; }
+    .primary { border: 0; border-radius: 8px; padding: 12px 16px; background: #6c4cff; color: white; }
+    .login-card .primary { width: 100%; margin-top: 10px; }
+    .error { color: #b42318; min-height: 1.2em; }
+    .app { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; max-width: 1200px; margin: auto; padding: 24px; }
+    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+    .product-card { border: 0; padding: 20px; text-align: left; color: inherit; }
+    .product-card:hover { outline: 2px solid #6c4cff; }
+    .emoji { display: block; margin-bottom: 12px; font-size: 44px; }
+    .sale, .admin { padding: 22px; }
+    .sale { align-self: start; }
+    .sale-row { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0; }
+    .sale .primary { width: 100%; }
+    .admin { margin-top: 24px; }
+    .admin .primary { margin-top: 6px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) { .app { grid-template-columns: 1fr; padding: 16px; } .sale { border-top: 1px solid #eee; } }
+  </style>
+</head>
+<body>
+  <main id="login" class="login-wrap">
+    <section class="login-card">
+      <h1>Snack POS</h1>
+      <label>Cashier name<input id="cashier" autocomplete="name"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password"></label>
+      <p id="login-error" class="error" role="alert"></p>
+      <button id="login-button" class="primary">Open Register</button>
+      <small>Demo password: 1234</small>
+    </section>
+  </main>
+
+  <main id="register" class="app" hidden>
+    <section>
+      <h1>Menu</h1>
+      <p id="welcome"></p>
+      <div id="products" class="products"></div>
+      <section class="admin panel">
+        <h2>Admin: Edit product names</h2>
+        <p>Changes are saved in this browser.</p>
+        <div id="name-fields"></div>
+        <button id="save-names" class="primary">Save product names</button>
+        <p id="admin-message" role="status"></p>
+      </section>
+    </section>
+    <aside class="sale panel">
+      <h2>Current Sale</h2>
+      <div id="cart-items"></div>
+      <hr>
+      <h2 id="total">Total: ₱0</h2>
+      <button id="complete-sale" class="primary">Complete Sale</button>
+    </aside>
+  </main>
+
+  <script>
+    const defaults = [
+      { id: "fruit-soda", name: "Fruit Soda", price: 35, stock: 24, emoji: "🥤" },
+      { id: "graham-balls", name: "Graham Balls", price: 20, stock: 18, emoji: "🍘" },
+      { id: "mini-donuts", name: "Mini Donuts", price: 30, stock: 12, emoji: "🍩" }
+    ];
+    const namesKey = "snack-pos-product-names";
+    let products = defaults.map(product => ({ ...product }));
+    let cart = {};
+    const byId = id => document.getElementById(id);
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(namesKey) || "{}");
+      products = products.map(product => ({
+        ...product,
+        name: typeof saved[product.id] === "string" && saved[product.id].trim() ? saved[product.id] : product.name
+      }));
+    } catch { /* Start with default names if browser storage is unavailable. */ }
+
+    function renderProducts() {
+      const container = byId("products");
+      container.replaceChildren();
+      products.forEach(product => {
+        const button = document.createElement("button");
+        button.className = "product-card";
+        button.type = "button";
+        const emoji = document.createElement("span");
+        emoji.className = "emoji";
+        emoji.textContent = product.emoji;
+        const title = document.createElement("strong");
+        title.textContent = product.name;
+        const price = document.createElement("div");
+        price.textContent = `₱${product.price}`;
+        const stock = document.createElement("small");
+        stock.textContent = `${product.stock} in stock`;
+        button.append(emoji, title, price, stock);
+        button.addEventListener("click", () => {
+          cart[product.id] = (cart[product.id] || 0) + 1;
+          renderCart();
+        });
+        container.append(button);
+      });
+    }
+
+    function renderCart() {
+      const container = byId("cart-items");
+      container.replaceChildren();
+      let total = 0;
+      products.forEach(product => {
+        const quantity = cart[product.id] || 0;
+        if (!quantity) return;
+        total += quantity * product.price;
+        const row = document.createElement("div");
+        row.className = "sale-row";
+        const item = document.createElement("span");
+        item.textContent = `${quantity} × ${product.name}`;
+        const amount = document.createElement("strong");
+        amount.textContent = `₱${quantity * product.price}`;
+        row.append(item, amount);
+        container.append(row);
+      });
+      byId("total").textContent = `Total: ₱${total}`;
+    }
+
+    function renderNameFields() {
+      const container = byId("name-fields");
+      container.replaceChildren();
+      products.forEach(product => {
+        const label = document.createElement("label");
+        label.textContent = `${product.emoji} ${product.name}`;
+        const input = document.createElement("input");
+        input.dataset.productId = product.id;
+        input.value = product.name;
+        input.setAttribute("aria-label", `New name for ${product.name}`);
+        label.append(input);
+        container.append(label);
+      });
+    }
+
+    byId("login-button").addEventListener("click", () => {
+      const cashier = byId("cashier").value.trim();
+      if (!cashier || byId("password").value !== "1234") {
+        byId("login-error").textContent = "Enter a cashier name and the demo password (1234).";
+        return;
+      }
+      byId("login-error").textContent = "";
+      byId("welcome").textContent = `Cashier: ${cashier}`;
+      byId("login").hidden = true;
+      byId("register").hidden = false;
+      renderProducts();
+      renderCart();
+      renderNameFields();
+    });
+
+    byId("save-names").addEventListener("click", () => {
+      const inputs = [...byId("name-fields").querySelectorAll("input")];
+      const nextNames = Object.fromEntries(inputs.map(input => [input.dataset.productId, input.value.trim()]));
+      const values = Object.values(nextNames).map(value => value.toLocaleLowerCase());
+      const message = byId("admin-message");
+      if (values.some(value => !value)) {
+        message.textContent = "Product names cannot be empty.";
+        return;
+      }
+      if (new Set(values).size !== values.length) {
+        message.textContent = "Each product must have a unique name.";
+        return;
+      }
+      products = products.map(product => ({ ...product, name: nextNames[product.id] }));
+      try {
+        localStorage.setItem(namesKey, JSON.stringify(nextNames));
+        message.textContent = "Product names saved.";
+      } catch {
+        message.textContent = "Names updated for this visit, but browser storage is unavailable.";
+      }
+      renderProducts();
+      renderCart();
+      renderNameFields();
+    });
+
+    byId("complete-sale").addEventListener("click", () => {
+      cart = {};
+      renderCart();
+    });
+    byId("password").addEventListener("keydown", event => {
+      if (event.key === "Enter") byId("login-button").click();
+    });
+  </script>
+</body>
+</html>
