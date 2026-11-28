@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#6847e8">
   <title>Snack POS</title>
   <style>
-    :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#252238;background:#f6f5fb;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.screen{min-height:100vh}.login-screen{display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#eee9ff,#faf9ff)}.login-card{width:min(100%,390px);background:white;border-radius:24px;padding:30px;box-shadow:0 18px 60px #3020641c}.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.brand-icon{width:48px;height:48px;border-radius:16px;background:#eee9ff;display:grid;place-items:center;font-size:26px}.brand h1{font-size:23px;margin:0}.muted{color:#777488}.field{display:block;font-weight:650;font-size:14px;margin:18px 0 0}.field input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #e0deea;border-radius:12px;outline-color:#6847e8}.primary{background:#6847e8;color:white;border:0;border-radius:12px;padding:13px 16px;font-weight:700}.login-submit{width:100%;margin-top:22px}.hint{font-size:12px;text-align:center;margin:14px 0 0;color:#858294}.error{color:#c03955;font-size:13px;min-height:18px;margin:8px 0 0}.app-header{background:white;border-bottom:1px solid #eceaf2;padding:12px max(16px,calc((100vw - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:2}.header-title{display:flex;align-items:center;gap:10px;font-weight:800}.header-title .brand-icon{width:38px;height:38px;font-size:21px;border-radius:12px}.header-actions{display:flex;align-items:center;gap:10px}.cashier{font-size:13px;color:#686579}.subtle{border:1px solid #e5e2ed;background:#fff;border-radius:10px;padding:9px 12px;color:#4b4760}.layout{max-width:1100px;margin:auto;padding:22px 16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px}.section-title{font-size:22px;margin:2px 0 4px}.section-subtitle{margin:0 0 18px;color:#777488;font-size:14px}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.product{background:white;border:1px solid #eeecf3;border-radius:18px;padding:17px;text-align:left;box-shadow:0 3px 12px #24203308}.emoji{font-size:39px;margin-bottom:12px}.product-name{font-weight:750}.price{color:#6847e8;font-weight:800;margin-top:5px}.cart{background:white;border:1px solid #eeecf3;border-radius:18px;padding:18px;height:max-content;position:sticky;top:80px}.cart h2{font-size:18px;margin:2px 0 16px}.empty{text-align:center;color:#8a8798;padding:30px 6px}.cart-item{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid #f0eef4}.item-name{font-weight:650;font-size:14px}.item-controls{display:flex;align-items:center;gap:9px;margin-top:8px}.qty-btn{width:28px;height:28px;border:1px solid #e4e1ec;background:white;border-radius:8px}.item-price{font-size:13px;font-weight:700}.totals{padding:14px 0;display:flex;justify-content:space-between;font-size:17px;font-weight:800}.checkout{width:100%}.clear{width:100%;border:0;background:transparent;color:#777488;padding:12px;margin-top:4px}.notice{font-size:12px;color:#777488;text-align:center;margin:10px 0 0}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#262238;color:white;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px #0003;z-index:5;display:none;font-size:14px}.sales{margin-top:20px;background:white;border:1px solid #eeecf3;border-radius:18px;padding:18px}.sales h2{font-size:17px;margin:0 0 12px}.sale-row{font-size:13px;color:#686579;padding:8px 0;border-top:1px solid #f0eef4;display:flex;justify-content:space-between;gap:12px}.hidden{display:none!important}@media(max-width:720px){.layout{grid-template-columns:1fr;padding:16px 13px 30px;gap:16px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.cart{position:static}.app-header{padding:10px 13px}.cashier{display:none}.section-title{font-size:20px}}@media(max-width:360px){.products{grid-template-columns:1fr}.login-card{padding:24px}}
+    :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#252238;background:#f6f5fb;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.screen{min-height:100vh}.login-screen{display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#eee9ff,#faf9ff)}.login-card{width:min(100%,390px);background:white;border-radius:24px;padding:30px;box-shadow:0 18px 60px #3020641c}.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.brand-icon{width:48px;height:48px;border-radius:16px;background:#eee9ff;display:grid;place-items:center;font-size:26px}.brand h1{font-size:23px;margin:0}.muted{color:#777488}.field{display:block;font-weight:650;font-size:14px;margin:18px 0 0}.field input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #e0deea;border-radius:12px;outline-color:#6847e8}.primary{background:#6847e8;color:white;border:0;border-radius:12px;padding:13px 16px;font-weight:700}.login-submit{width:100%;margin-top:22px}.hint{font-size:12px;text-align:center;margin:14px 0 0;color:#858294}.error{color:#c03955;font-size:13px;min-height:18px;margin:8px 0 0}.app-header{background:white;border-bottom:1px solid #eceaf2;padding:10px max(16px,calc((100vw - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:2}.header-title{display:flex;align-items:center;gap:10px;font-weight:800}.header-title .brand-icon{width:38px;height:38px;font-size:21px;border-radius:12px;margin:0}.header-actions{display:flex;align-items:center;gap:8px}.cashier{font-size:13px;color:#686579}.nav-buttons{display:flex;gap:6px}.nav-button,.subtle{border:1px solid #e5e2ed;background:#fff;border-radius:10px;padding:9px 12px;color:#4b4760}.nav-button.active{background:#eee9ff;border-color:#d8cdfd;color:#5535cc;font-weight:700}.layout{max-width:1100px;margin:auto;padding:22px 16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px}.page{max-width:1100px;margin:auto;padding:22px 16px}.section-title{font-size:22px;margin:2px 0 4px}.section-subtitle{margin:0 0 18px;color:#777488;font-size:14px}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.product{background:white;border:1px solid #eeecf3;border-radius:18px;padding:17px;text-align:left;box-shadow:0 3px 12px #24203308}.emoji{font-size:39px;margin-bottom:12px}.product-name{font-weight:750}.price{color:#6847e8;font-weight:800;margin-top:5px}.cart{background:white;border:1px solid #eeecf3;border-radius:18px;padding:18px;height:max-content;position:sticky;top:80px}.cart h2{font-size:18px;margin:2px 0 16px}.empty{text-align:center;color:#8a8798;padding:30px 6px}.cart-item{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid #f0eef4}.item-name{font-weight:650;font-size:14px}.item-controls{display:flex;align-items:center;gap:9px;margin-top:8px}.qty-btn{width:28px;height:28px;border:1px solid #e4e1ec;background:white;border-radius:8px}.item-price{font-size:13px;font-weight:700}.totals{padding:14px 0;display:flex;justify-content:space-between;font-size:17px;font-weight:800}.checkout{width:100%}.clear{width:100%;border:0;background:transparent;color:#777488;padding:12px;margin-top:4px}.notice{font-size:12px;color:#777488;text-align:center;margin:10px 0 0}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#262238;color:white;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px #0003;z-index:5;display:none;font-size:14px}.sales-card{background:white;border:1px solid #eeecf3;border-radius:18px;padding:18px}.sales-card h2{font-size:18px;margin:0 0 14px}.sale-row{font-size:14px;color:#48455a;padding:13px 0;border-top:1px solid #f0eef4;display:flex;justify-content:space-between;align-items:center;gap:12px}.sale-info{min-width:0}.sale-meta{color:#858294;font-size:12px;margin-top:4px}.sale-actions{display:flex;align-items:center;gap:12px;white-space:nowrap}.delete-sale{border:1px solid #f0ccd3;background:#fff7f8;color:#b4233c;border-radius:9px;padding:8px 10px;font-size:13px;font-weight:650}.hidden{display:none!important}@media(max-width:720px){.layout{grid-template-columns:1fr;padding:16px 13px 30px;gap:16px}.page{padding:16px 13px 30px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.cart{position:static}.app-header{padding:9px 10px;flex-wrap:wrap}.header-actions{gap:6px}.cashier{display:none}.section-title{font-size:20px}.nav-button,.subtle{padding:8px 9px;font-size:13px}}@media(max-width:360px){.products{grid-template-columns:1fr}.login-card{padding:24px}.header-title span{display:none}}
   </style>
 </head>
 <body>
@@ -24,14 +24,23 @@
   </main>
 
   <div id="posScreen" class="hidden">
-    <header class="app-header"><div class="header-title"><div class="brand-icon">🍩</div><span>Snack POS</span></div><div class="header-actions"><span id="cashierLabel" class="cashier"></span><button id="logoutButton" class="subtle">Log out</button></div></header>
-    <main class="layout">
-      <section><h1 class="section-title">Menu</h1><p class="section-subtitle">Tap an item to add it to the sale.</p><div id="products" class="products"></div><section class="sales"><h2>Recent sales</h2><div id="salesList"></div></section></section>
-      <aside class="cart"><h2>Current sale</h2><div id="cartItems"></div><div class="totals"><span>Total</span><span id="total">₱0</span></div><button id="checkout" class="primary checkout">Complete Sale</button><button id="clearCart" class="clear">Clear order</button><p class="notice">Completing a sale saves it on this device.</p></aside>
+    <header class="app-header">
+      <div class="header-title"><div class="brand-icon">🍩</div><span>Snack POS</span></div>
+      <nav class="nav-buttons" aria-label="Main pages"><button id="posPageButton" class="nav-button active" type="button">Register</button><button id="salesPageButton" class="nav-button" type="button">Sales</button></nav>
+      <div class="header-actions"><span id="cashierLabel" class="cashier"></span><button id="logoutButton" class="subtle" type="button">Log out</button></div>
+    </header>
+    <main id="registerPage" class="layout">
+      <section><h1 class="section-title">Menu</h1><p class="section-subtitle">Tap an item to add it to the sale.</p><div id="products" class="products"></div></section>
+      <aside class="cart"><h2>Current sale</h2><div id="cartItems"></div><div class="totals"><span>Total</span><span id="total">₱0</span></div><button id="checkout" class="primary checkout" type="button">Complete Sale</button><button id="clearCart" class="clear" type="button">Clear order</button><p class="notice">Completing a sale saves it on this device.</p></aside>
+    </main>
+    <main id="salesPage" class="page hidden">
+      <h1 class="section-title">Sales history</h1><p class="section-subtitle">Review completed sales. Deleting a sale requires the admin code.</p>
+      <section class="sales-card"><h2>All sales</h2><div id="salesList"></div></section>
     </main>
   </div>
   <div id="toast" class="toast" role="status"></div>
   <script>
+    const ADMIN_DELETE_CODE = "2468"; // Change this code before sharing the app.
     const initialProducts = [
       { id: "soda", name: "Fruit Soda", price: 35, emoji: "🥤" },
       { id: "graham", name: "Graham Balls", price: 20, emoji: "🍡" },
@@ -57,7 +66,16 @@
       document.getElementById("checkout").style.opacity = total === 0 ? ".55" : "1";
     }
     function renderSales() {
-      document.getElementById("salesList").innerHTML = sales.length ? sales.slice(0, 5).map(s => `<div class="sale-row"><span>${s.time} · ${s.items}</span><strong>${peso(s.total)}</strong></div>`).join("") : '<div class="muted" style="font-size:13px">Completed sales will show here.</div>';
+      const list = document.getElementById("salesList");
+      list.innerHTML = sales.length ? sales.map((sale, index) => `<div class="sale-row"><div class="sale-info"><strong>${peso(sale.total)}</strong><div>${sale.items}</div><div class="sale-meta">${sale.time}</div></div><div class="sale-actions"><button class="delete-sale" type="button" data-delete-sale="${index}">Delete</button></div></div>`).join("") : '<div class="empty">No completed sales yet.</div>';
+    }
+    function showPage(page) {
+      const isSales = page === "sales";
+      document.getElementById("registerPage").classList.toggle("hidden", isSales);
+      document.getElementById("salesPage").classList.toggle("hidden", !isSales);
+      document.getElementById("posPageButton").classList.toggle("active", !isSales);
+      document.getElementById("salesPageButton").classList.toggle("active", isSales);
+      if (isSales) renderSales();
     }
     function toast(message) { const el = document.getElementById("toast"); el.textContent = message; el.style.display = "block"; clearTimeout(window.toastTimer); window.toastTimer = setTimeout(() => el.style.display = "none", 2400); }
 
@@ -71,11 +89,12 @@
       document.getElementById("cashierLabel").textContent = "Cashier: " + name;
       loginScreen.classList.add("hidden");
       posScreen.classList.remove("hidden");
+      showPage("register");
       renderProducts();
       renderCart();
-      renderSales();
     });
-
+    document.getElementById("posPageButton").addEventListener("click", () => showPage("register"));
+    document.getElementById("salesPageButton").addEventListener("click", () => showPage("sales"));
     document.getElementById("products").addEventListener("click", event => {
       const button = event.target.closest("[data-product]");
       if (!button) return;
@@ -83,7 +102,6 @@
       cart[product.id] = (cart[product.id] || 0) + 1;
       renderCart();
     });
-
     document.getElementById("cartItems").addEventListener("click", event => {
       const button = event.target.closest("[data-change]");
       if (!button) return;
@@ -92,9 +110,7 @@
       if (cart[id] <= 0) delete cart[id];
       renderCart();
     });
-
     document.getElementById("clearCart").addEventListener("click", () => { cart = {}; renderCart(); });
-
     document.getElementById("checkout").addEventListener("click", () => {
       const items = products.filter(p => cart[p.id]);
       if (!items.length) return;
@@ -104,10 +120,21 @@
       localStorage.setItem("snackpos-sales", JSON.stringify(sales));
       cart = {};
       renderCart();
-      renderSales();
       toast("Sale complete — " + peso(total));
     });
-
+    document.getElementById("salesList").addEventListener("click", event => {
+      const button = event.target.closest("[data-delete-sale]");
+      if (!button) return;
+      const code = window.prompt("Enter the admin code to delete this sale:");
+      if (code === null) return;
+      if (code !== ADMIN_DELETE_CODE) { toast("Incorrect admin code. Sale was not deleted."); return; }
+      const index = Number(button.dataset.deleteSale);
+      if (!Number.isInteger(index) || index < 0 || index >= sales.length) return;
+      sales.splice(index, 1);
+      localStorage.setItem("snackpos-sales", JSON.stringify(sales));
+      renderSales();
+      toast("Sale deleted.");
+    });
     document.getElementById("logoutButton").addEventListener("click", () => {
       cart = {};
       document.getElementById("password").value = "";
