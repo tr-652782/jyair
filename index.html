@@ -3,196 +3,286 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6847e8">
   <title>Snack POS</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: #f7f7fb; color: #24202f; font: 16px Arial, sans-serif; }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: #f6f0ff; }
-    .login-card, .panel, .product-card { background: white; border-radius: 16px; box-shadow: 0 4px 18px #00000010; }
-    .login-card { width: min(100%, 380px); padding: 30px; box-shadow: 0 12px 40px #6d4aff20; }
-    h1, h2 { color: #6c4cff; }
-    label { display: block; margin: 14px 0; }
-    input { width: 100%; margin-top: 6px; padding: 11px; border: 1px solid #d8d5df; border-radius: 8px; }
-    .primary { border: 0; border-radius: 8px; padding: 12px 16px; background: #6c4cff; color: white; }
-    .login-card .primary { width: 100%; margin-top: 10px; }
-    .error { color: #b42318; min-height: 1.2em; }
-    .app { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; max-width: 1200px; margin: auto; padding: 24px; }
-    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
-    .product-card { border: 0; padding: 20px; text-align: left; color: inherit; }
-    .product-card:hover { outline: 2px solid #6c4cff; }
-    .emoji { display: block; margin-bottom: 12px; font-size: 44px; }
-    .sale, .admin { padding: 22px; }
-    .sale { align-self: start; }
-    .sale-row { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0; }
-    .sale .primary { width: 100%; }
-    .admin { margin-top: 24px; }
-    .admin .primary { margin-top: 6px; }
-    [hidden] { display: none !important; }
-    @media (max-width: 760px) { .app { grid-template-columns: 1fr; padding: 16px; } .sale { border-top: 1px solid #eee; } }
+    :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#252238;background:#f6f5fb;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.screen{min-height:100vh}.login-screen{display:grid;place-items:center;padding:20px;background:#f2effb}.login-card,.card,.cart,.sales-card,.admin-card{background:#fff;border:1px solid #ece9f4;border-radius:18px;box-shadow:0 8px 28px #30205d0c}.login-card{width:min(100%,410px);padding:30px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.brand-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#eee9ff;font-size:26px}.brand h1{margin:0;color:#6847e8;font-size:24px}.muted,.section-subtitle,.hint{color:#777386}.field,.admin-field{display:block;margin:14px 0;font-size:14px;font-weight:600}.field input,.admin-field input{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #dedbe7;border-radius:9px}.primary{border:0;border-radius:9px;padding:11px 16px;background:#6847e8;color:#fff;font-weight:650}.primary:hover{background:#5535d3}.login-submit{width:100%;margin-top:6px}.error{min-height:1.2em;color:#b42318}.hint{font-size:13px}.app-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(20px,calc((100vw - 1200px)/2));background:#fff;border-bottom:1px solid #ebe8f1}.header-title,.header-actions,.nav-buttons{display:flex;align-items:center;gap:10px}.header-title{font-weight:750}.nav-button,.subtle{padding:9px 13px;border:0;border-radius:9px;background:transparent;color:#625e70}.nav-button.active{background:#eee9ff;color:#5739d2;font-weight:700}.cashier{font-size:14px;color:#625e70}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;max-width:1200px;margin:auto;padding:28px 22px}.page{max-width:1160px;margin:auto;padding:28px 22px}.section-title{margin:0 0 6px;color:#302b41}.section-subtitle{margin:0 0 22px}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}.product{width:100%;min-height:180px;padding:20px;text-align:left;border:1px solid #ece9f4;border-radius:16px;background:white;box-shadow:0 5px 18px #30205d0a;color:inherit}.product:hover{border-color:#b9a9f6;transform:translateY(-1px)}.emoji{font-size:42px}.product-name{margin:12px 0 5px;font-weight:750;font-size:17px}.product-meta{color:#777386;font-size:14px}.unavailable{opacity:.55}.cart{align-self:start;padding:22px;position:sticky;top:18px}.cart h2,.sales-card h2,.admin-card h2{margin:0 0 18px;font-size:19px}.cart-item,.sale-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #f0eef4}.item-name{font-weight:650}.item-controls{display:flex;align-items:center;gap:9px;margin-top:8px}.item-controls button{width:27px;height:27px;border:1px solid #dedbe7;border-radius:7px;background:#fff}.totals{display:flex;justify-content:space-between;padding:18px 0;font-size:19px;font-weight:750}.checkout{width:100%}.secondary{padding:9px 12px;border:1px solid #dedbe7;border-radius:8px;background:#fff;color:#514b62}.cart-actions{display:flex;justify-content:flex-end;margin-top:10px}.sales-card,.admin-card{padding:22px}.sale-info{flex:1}.sale-meta,.admin-info{margin-top:5px;color:#777386;font-size:13px}.sale-row .secondary{align-self:center}.admin-card+.admin-card{margin-top:16px}.admin-info{padding:12px;background:#f8f7fb;border-radius:9px;line-height:1.8}.admin-product{display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #f0eef4}.admin-product h3{margin:0;font-size:15px}.admin-field{margin:0}.admin-warning{color:#8a5b11;font-size:13px;line-height:1.5}.toast{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:10px;background:#282437;color:#fff;box-shadow:0 5px 20px #0003;z-index:5}.modal-backdrop{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#19152888;z-index:4}.modal{width:min(100%,430px);padding:24px;border-radius:18px;background:white}.choices{display:grid;gap:10px;margin:18px 0}.choice{padding:13px;border:1px solid #e6e2ee;border-radius:10px;background:#fff;text-align:left}.choice:hover{border-color:#6847e8}.modal-actions{display:flex;justify-content:space-between;gap:10px}.empty{padding:18px 0;color:#777386}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    @media(max-width:760px){.app-header{flex-wrap:wrap;padding:12px 15px}.header-title{width:100%}.header-actions{margin-left:auto}.layout{grid-template-columns:1fr;padding:18px 14px}.page{padding:18px 14px}.cart{position:static}.admin-product{grid-template-columns:1fr 110px}}
   </style>
 </head>
 <body>
-  <main id="login" class="login-wrap">
-    <section class="login-card">
-      <h1>Snack POS</h1>
-      <label>Cashier name<input id="cashier" autocomplete="name"></label>
-      <label>Password<input id="password" type="password" autocomplete="current-password"></label>
-      <p id="login-error" class="error" role="alert"></p>
-      <button id="login-button" class="primary">Open Register</button>
-      <small>Demo password: 1234</small>
+  <main id="loginScreen" class="screen login-screen">
+    <section class="login-card" aria-label="Cashier login">
+      <div class="brand"><div class="brand-icon">🍩</div><div><h1>Snack POS</h1><div class="muted">Your little shop, all set.</div></div></div>
+      <form id="loginForm">
+        <label class="field">Cashier name<input id="cashierName" autocomplete="name" placeholder="Enter your name" required></label>
+        <label class="field">Password<input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required></label>
+        <p id="loginError" class="error" role="alert"></p>
+        <button class="primary login-submit" type="submit">Open Register</button>
+      </form>
+      <p class="hint" id="loginHint">Demo password: <strong>1234</strong></p>
     </section>
   </main>
 
-  <main id="register" class="app" hidden>
-    <section>
-      <h1>Menu</h1>
-      <p id="welcome"></p>
-      <div id="products" class="products"></div>
-      <section class="admin panel">
-        <h2>Admin: Edit product names</h2>
-        <p>Changes are saved in this browser.</p>
-        <div id="name-fields"></div>
-        <button id="save-names" class="primary">Save product names</button>
-        <p id="admin-message" role="status"></p>
-      </section>
-    </section>
-    <aside class="sale panel">
-      <h2>Current Sale</h2>
-      <div id="cart-items"></div>
-      <hr>
-      <h2 id="total">Total: ₱0</h2>
-      <button id="complete-sale" class="primary">Complete Sale</button>
-    </aside>
-  </main>
-
+  <div id="posScreen" class="hidden">
+    <header class="app-header">
+      <div class="header-title"><div class="brand-icon">🍩</div><span>Snack POS</span></div>
+      <nav class="nav-buttons" aria-label="Main pages"><button id="posPageButton" class="nav-button active" type="button">Register</button><button id="salesPageButton" class="nav-button" type="button">Sales</button><button id="adminPageButton" class="nav-button" type="button">Admin</button></nav>
+      <div class="header-actions"><span id="cashierLabel" class="cashier"></span><button id="logoutButton" class="subtle" type="button">Log out</button></div>
+    </header>
+    <main id="registerPage" class="layout">
+      <section><h1 class="section-title">Menu</h1><p class="section-subtitle">Tap an item to add it to the sale.</p><div id="products" class="products"></div></section>
+      <aside class="cart"><h2>Current sale</h2><div id="cartItems"></div><div class="totals"><span>Total</span><span id="total">₱0</span></div><button id="checkout" class="primary checkout" type="button">Complete sale</button><div class="cart-actions"><button id="clearCart" class="secondary" type="button">Clear sale</button></div></aside>
+    </main>
+    <main id="salesPage" class="page hidden"><h1 class="section-title">Sales history</h1><p class="section-subtitle">Review completed sales. Deleting a sale requires the admin code.</p><section class="sales-card"><h2>All sales</h2><div id="salesList"></div></section></main>
+    <main id="adminPage" class="page hidden">
+      <h1 class="section-title">Admin settings</h1><p class="section-subtitle">Manage cashier password and product names, prices, and availability.</p>
+      <section class="admin-card"><h2>Cashier account</h2><div class="admin-info"><strong>Username:</strong> Cashier name entered on the login screen<br><strong>Current cashier:</strong> <span id="adminCurrentCashier"></span></div><label class="admin-field">Cashier password<input id="adminPassword" type="text" autocomplete="off"></label><button id="savePassword" class="primary" type="button">Save password</button><p class="admin-warning">This standalone app stores settings and sales in this browser. The demo admin code is not secure authentication; change it before sharing.</p></section>
+      <section class="admin-card"><h2>Products</h2><div id="adminProducts"></div><div class="admin-actions"><button id="saveProductSettings" class="primary" type="button">Save product settings</button></div></section>
+    </main>
+  </div>
+  <div id="sodaModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sodaModalTitle"><section class="modal"><h2 id="sodaModalTitle">Fruit Soda</h2><p id="sodaStepText" class="muted"></p><div id="sodaChoices" class="choices"></div><div class="modal-actions"><button id="cancelSoda" class="secondary" type="button">Cancel</button></div></section></div>
+  <div id="grahamModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="grahamModalTitle"><section class="modal"><h2 id="grahamModalTitle">Graham Balls</h2><p class="muted">Choose a pack size.</p><div id="grahamChoices" class="choices"></div><div class="modal-actions"><button id="cancelGraham" class="secondary" type="button">Cancel</button></div></section></div>
+  <div id="toast" class="toast" role="status"></div>
   <script>
+    const ADMIN_DELETE_CODE = "2468";
     const defaults = [
-      { id: "fruit-soda", name: "Fruit Soda", price: 35, stock: 24, emoji: "🥤" },
-      { id: "graham-balls", name: "Graham Balls", price: 20, stock: 18, emoji: "🍘" },
-      { id: "mini-donuts", name: "Mini Donuts", price: 30, stock: 12, emoji: "🍩" }
+      { id: "soda", name: "JK’s Fruit Soda", emoji: "🥤" },
+      { id: "graham", name: "Graham Balls", emoji: "🍡" },
+      { id: "donuts", name: "Mini Donuts", emoji: "🍩" }
     ];
-    const namesKey = "snack-pos-product-names";
-    let products = defaults.map(product => ({ ...product }));
+    const read = (key, fallback) => { try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
+    const defaultSettings = { prices: { soda16: 39, soda12: 29, graham1: 7, graham3: 20, donuts: 30 }, available: { soda: true, graham: true, donuts: false } };
+    let settings = Object.assign({}, defaultSettings, read("snackpos-settings", {}));
+    settings.prices = Object.assign({}, defaultSettings.prices, settings.prices || {});
+    settings.available = Object.assign({}, defaultSettings.available, settings.available || {});
+    let products = read("snackpos-products", defaults);
+    products = defaults.map(base => ({ ...base, ...(products.find(item => item.id === base.id) || {}) }));
+    let sales = read("snackpos-sales", []);
+    let cashierPassword = localStorage.getItem("snackpos-password") || "1234";
+    let currentCashier = localStorage.getItem("snackpos-cashier") || "";
     let cart = {};
-    const byId = id => document.getElementById(id);
+    let adminUnlocked = false;
+    let sodaOrder = {};
+    const $ = id => document.getElementById(id);
+    const peso = value => "₱" + Number(value).toLocaleString("en-PH");
+    const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 
-    try {
-      const saved = JSON.parse(localStorage.getItem(namesKey) || "{}");
-      products = products.map(product => ({
-        ...product,
-        name: typeof saved[product.id] === "string" && saved[product.id].trim() ? saved[product.id] : product.name
-      }));
-    } catch { /* Start with default names if browser storage is unavailable. */ }
-
+    function persistSettings() { localStorage.setItem("snackpos-settings", JSON.stringify(settings)); }
+    function persistProducts() { localStorage.setItem("snackpos-products", JSON.stringify(products)); }
     function renderProducts() {
-      const container = byId("products");
-      container.replaceChildren();
-      products.forEach(product => {
-        const button = document.createElement("button");
-        button.className = "product-card";
-        button.type = "button";
-        const emoji = document.createElement("span");
-        emoji.className = "emoji";
-        emoji.textContent = product.emoji;
-        const title = document.createElement("strong");
-        title.textContent = product.name;
-        const price = document.createElement("div");
-        price.textContent = `₱${product.price}`;
-        const stock = document.createElement("small");
-        stock.textContent = `${product.stock} in stock`;
-        button.append(emoji, title, price, stock);
-        button.addEventListener("click", () => {
-          cart[product.id] = (cart[product.id] || 0) + 1;
-          renderCart();
-        });
-        container.append(button);
-      });
+      $("products").innerHTML = products.map(product => {
+        const available = !!settings.available[product.id];
+        const price = product.id === "soda" ? `From ${peso(settings.prices.soda12)}` : product.id === "graham" ? `${peso(settings.prices.graham1)} / ${peso(settings.prices.graham3)} pack` : peso(settings.prices.donuts);
+        return `<button class="product ${available ? "" : "unavailable"}" data-product="${escapeHtml(product.id)}" type="button" ${available ? "" : "disabled"}><div class="emoji">${escapeHtml(product.emoji)}</div><div class="product-name">${escapeHtml(product.name)}</div><div class="product-meta">${available ? price : "Currently unavailable"}</div></button>`;
+      }).join("");
     }
-
     function renderCart() {
-      const container = byId("cart-items");
-      container.replaceChildren();
-      let total = 0;
-      products.forEach(product => {
-        const quantity = cart[product.id] || 0;
-        if (!quantity) return;
-        total += quantity * product.price;
-        const row = document.createElement("div");
-        row.className = "sale-row";
-        const item = document.createElement("span");
-        item.textContent = `${quantity} × ${product.name}`;
-        const amount = document.createElement("strong");
-        amount.textContent = `₱${quantity * product.price}`;
-        row.append(item, amount);
-        container.append(row);
-      });
-      byId("total").textContent = `Total: ₱${total}`;
+      const entries = Object.entries(cart);
+      $("cartItems").innerHTML = entries.length ? entries.map(([lineId, item]) => `<div class="cart-item"><div><div class="item-name">${escapeHtml(item.name)}</div><div class="item-controls"><button data-change="-1" data-id="${escapeHtml(lineId)}" type="button" aria-label="Remove one">−</button><span>${item.qty}</span><button data-change="1" data-id="${escapeHtml(lineId)}" type="button" aria-label="Add one">+</button></div></div><strong>${peso(item.price * item.qty)}</strong></div>`).join("") : '<div class="empty">No items yet.</div>';
+      const total = entries.reduce((sum, [, item]) => sum + item.price * item.qty, 0);
+      $("total").textContent = peso(total);
+      $("checkout").disabled = total === 0;
+      $("checkout").style.opacity = total === 0 ? ".55" : "1";
     }
-
-    function renderNameFields() {
-      const container = byId("name-fields");
-      container.replaceChildren();
-      products.forEach(product => {
-        const label = document.createElement("label");
-        label.textContent = `${product.emoji} ${product.name}`;
-        const input = document.createElement("input");
-        input.dataset.productId = product.id;
-        input.value = product.name;
-        input.setAttribute("aria-label", `New name for ${product.name}`);
-        label.append(input);
-        container.append(label);
-      });
+    function renderSales() {
+      $("salesList").innerHTML = sales.length ? sales.map((sale, index) => `<div class="sale-row"><div class="sale-info"><strong>${peso(sale.total)}</strong><div>${escapeHtml(sale.items)}</div><div class="sale-meta">${escapeHtml(sale.time || "")}${sale.cashier ? ` · Cashier: ${escapeHtml(sale.cashier)}` : ""}</div></div><button class="secondary" data-delete-sale="${index}" type="button">Delete</button></div>`).join("") : '<div class="empty">No completed sales yet.</div>';
     }
-
-    byId("login-button").addEventListener("click", () => {
-      const cashier = byId("cashier").value.trim();
-      if (!cashier || byId("password").value !== "1234") {
-        byId("login-error").textContent = "Enter a cashier name and the demo password (1234).";
-        return;
-      }
-      byId("login-error").textContent = "";
-      byId("welcome").textContent = `Cashier: ${cashier}`;
-      byId("login").hidden = true;
-      byId("register").hidden = false;
+    function renderAdmin() {
+      $("adminCurrentCashier").textContent = currentCashier || "Not signed in";
+      $("adminPassword").value = cashierPassword;
+      $("adminProducts").innerHTML = products.map(product => {
+        const id = escapeHtml(product.id);
+        const priceFields = product.id === "soda"
+          ? `<label class="admin-field">16 oz<input type="number" min="0" step="1" data-price="soda16" value="${Number(settings.prices.soda16)}"></label><label class="admin-field">12 oz<input type="number" min="0" step="1" data-price="soda12" value="${Number(settings.prices.soda12)}"></label>`
+          : product.id === "graham"
+            ? `<label class="admin-field">1 pack<input type="number" min="0" step="1" data-price="graham1" value="${Number(settings.prices.graham1)}"></label><label class="admin-field">3 packs<input type="number" min="0" step="1" data-price="graham3" value="${Number(settings.prices.graham3)}"></label>`
+            : `<label class="admin-field">Price<input type="number" min="0" step="1" data-price="donuts" value="${Number(settings.prices.donuts)}"></label>`;
+        return `<div class="admin-product"><div><h3>${escapeHtml(product.emoji)} Product</h3><label class="admin-field">Product name<input data-name="${id}" value="${escapeHtml(product.name)}" maxlength="60"></label><label><input type="checkbox" data-available="${id}" ${settings.available[product.id] ? "checked" : ""}> Available for sale</label></div><div>${priceFields}</div></div>`;
+      }).join("");
+    }
+    function showPage(page) {
+      const pages = { register: "registerPage", sales: "salesPage", admin: "adminPage" };
+      Object.entries(pages).forEach(([name, id]) => $(id).classList.toggle("hidden", page !== name));
+      $("posPageButton").classList.toggle("active", page === "register");
+      $("salesPageButton").classList.toggle("active", page === "sales");
+      $("adminPageButton").classList.toggle("active", page === "admin");
+      if (page === "sales") renderSales();
+      if (page === "admin") renderAdmin();
+    }
+    function enterRegister(name) {
+      currentCashier = name;
+      $("cashierLabel").textContent = "Cashier: " + currentCashier;
+      $("loginScreen").classList.add("hidden");
+      $("posScreen").classList.remove("hidden");
+      showPage("register");
       renderProducts();
       renderCart();
-      renderNameFields();
-    });
-
-    byId("save-names").addEventListener("click", () => {
-      const inputs = [...byId("name-fields").querySelectorAll("input")];
-      const nextNames = Object.fromEntries(inputs.map(input => [input.dataset.productId, input.value.trim()]));
-      const values = Object.values(nextNames).map(value => value.toLocaleLowerCase());
-      const message = byId("admin-message");
-      if (values.some(value => !value)) {
-        message.textContent = "Product names cannot be empty.";
-        return;
-      }
-      if (new Set(values).size !== values.length) {
-        message.textContent = "Each product must have a unique name.";
-        return;
-      }
-      products = products.map(product => ({ ...product, name: nextNames[product.id] }));
-      try {
-        localStorage.setItem(namesKey, JSON.stringify(nextNames));
-        message.textContent = "Product names saved.";
-      } catch {
-        message.textContent = "Names updated for this visit, but browser storage is unavailable.";
-      }
-      renderProducts();
+    }
+    function toast(message) {
+      const element = $("toast");
+      element.textContent = message;
+      element.style.display = "block";
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => element.style.display = "none", 2600);
+    }
+    function addCartLine(name, price, qty = 1) {
+      const lineId = `${name}|${price}`;
+      if (!cart[lineId]) cart[lineId] = { name, price, qty: 0 };
+      cart[lineId].qty += qty;
       renderCart();
-      renderNameFields();
-    });
+    }
+    function showSodaStep(step) {
+      sodaOrder.step = step;
+      $("sodaStepText").textContent = step === "size" ? "Choose a size" : step === "flavor" ? "Choose a flavor" : "Add Rainbow Nata?";
+      const options = step === "size"
+        ? [{ label: `16 oz · ${peso(settings.prices.soda16)}`, value: "16" }, { label: `12 oz · ${peso(settings.prices.soda12)}`, value: "12" }]
+        : step === "flavor"
+          ? [{ label: "Blueberry", value: "Blueberry" }, { label: "Strawberry", value: "Strawberry" }, { label: "Green apple", value: "Green apple" }, { label: "Grape", value: "Grape" }]
+          : [{ label: "Yes, add Rainbow Nata", value: "yes" }, { label: "No, thanks", value: "no" }];
+      $("sodaChoices").innerHTML = options.map(option => `<button class="choice" type="button" data-option="${escapeHtml(option.value)}">${escapeHtml(option.label)}</button>`).join("");
+      $("sodaModal").classList.remove("hidden");
+    }
+    function openSoda() { sodaOrder = {}; $("sodaModalTitle").textContent = products.find(p => p.id === "soda").name; showSodaStep("size"); }
+    function closeSoda() { $("sodaModal").classList.add("hidden"); sodaOrder = {}; }
+    function openGraham() {
+      $("grahamModalTitle").textContent = products.find(p => p.id === "graham").name;
+      $("grahamChoices").innerHTML = `<button class="choice" type="button" data-qty="1">1 pack · ${peso(settings.prices.graham1)}</button><button class="choice" type="button" data-qty="3">3 packs · ${peso(settings.prices.graham3)}</button>`;
+      $("grahamModal").classList.remove("hidden");
+    }
 
-    byId("complete-sale").addEventListener("click", () => {
+    $("loginForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = $("cashierName").value.trim();
+      if (!name) { $("loginError").textContent = "Enter your cashier name."; return; }
+      if ($("password").value !== cashierPassword) { $("loginError").textContent = "That password doesn't match. Ask your administrator."; return; }
+      $("loginError").textContent = "";
+      currentCashier = name;
+      localStorage.setItem("snackpos-cashier", name);
+      enterRegister(name);
+    });
+    $("posPageButton").addEventListener("click", () => showPage("register"));
+    $("salesPageButton").addEventListener("click", () => showPage("sales"));
+    $("adminPageButton").addEventListener("click", () => {
+      if (!adminUnlocked) {
+        const code = window.prompt("Enter the admin code to open admin settings:");
+        if (code !== ADMIN_DELETE_CODE) { if (code !== null) toast("Incorrect admin code."); return; }
+        adminUnlocked = true;
+      }
+      showPage("admin");
+    });
+    $("products").addEventListener("click", event => {
+      const button = event.target.closest("[data-product]");
+      if (!button) return;
+      const product = products.find(item => item.id === button.dataset.product);
+      if (!product || !settings.available[product.id]) return;
+      if (product.id === "soda") openSoda();
+      else if (product.id === "graham") openGraham();
+      else addCartLine(product.name, Number(settings.prices.donuts));
+    });
+    $("sodaChoices").addEventListener("click", event => {
+      const button = event.target.closest("[data-option]");
+      if (!button) return;
+      const value = button.dataset.option;
+      if (sodaOrder.step === "size") { sodaOrder.size = value; showSodaStep("flavor"); }
+      else if (sodaOrder.step === "flavor") { sodaOrder.flavor = value; showSodaStep("nata"); }
+      else {
+        sodaOrder.nata = value === "yes";
+        const product = products.find(item => item.id === "soda");
+        const price = Number(settings.prices[sodaOrder.size === "16" ? "soda16" : "soda12"]);
+        addCartLine(`${product.name} · ${sodaOrder.size} oz · ${sodaOrder.flavor}${sodaOrder.nata ? " · Rainbow Nata" : ""}`, price);
+        closeSoda();
+      }
+    });
+    $("cancelSoda").addEventListener("click", closeSoda);
+    $("sodaModal").addEventListener("click", event => { if (event.target === $("sodaModal")) closeSoda(); });
+    $("grahamChoices").addEventListener("click", event => {
+      const button = event.target.closest("[data-qty]");
+      if (!button) return;
+      const qty = Number(button.dataset.qty);
+      const product = products.find(item => item.id === "graham");
+      const price = Number(settings.prices[qty === 1 ? "graham1" : "graham3"]);
+      addCartLine(`${product.name} · ${qty} pack${qty === 1 ? "" : "s"}`, price);
+      $("grahamModal").classList.add("hidden");
+    });
+    $("cancelGraham").addEventListener("click", () => $("grahamModal").classList.add("hidden"));
+    $("cartItems").addEventListener("click", event => {
+      const button = event.target.closest("[data-change]");
+      if (!button) return;
+      const id = button.dataset.id;
+      if (!cart[id]) return;
+      cart[id].qty += Number(button.dataset.change);
+      if (cart[id].qty <= 0) delete cart[id];
+      renderCart();
+    });
+    $("clearCart").addEventListener("click", () => { cart = {}; renderCart(); });
+    $("checkout").addEventListener("click", () => {
+      const entries = Object.values(cart);
+      if (!entries.length) return;
+      const total = entries.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const summary = entries.map(item => `${item.qty} × ${item.name}`).join(", ");
+      sales.unshift({ total, items: summary, time: new Date().toLocaleString(), cashier: currentCashier || "Unknown" });
+      localStorage.setItem("snackpos-sales", JSON.stringify(sales));
       cart = {};
       renderCart();
+      toast("Sale complete — " + peso(total));
     });
-    byId("password").addEventListener("keydown", event => {
-      if (event.key === "Enter") byId("login-button").click();
+    $("salesList").addEventListener("click", event => {
+      const button = event.target.closest("[data-delete-sale]");
+      if (!button) return;
+      const code = window.prompt("Enter the admin code to delete this sale:");
+      if (code === null) return;
+      if (code !== ADMIN_DELETE_CODE) { toast("Incorrect admin code. Sale was not deleted."); return; }
+      const index = Number(button.dataset.deleteSale);
+      if (!Number.isInteger(index) || index < 0 || index >= sales.length) return;
+      sales.splice(index, 1);
+      localStorage.setItem("snackpos-sales", JSON.stringify(sales));
+      renderSales();
+      toast("Sale deleted.");
     });
+    $("savePassword").addEventListener("click", () => {
+      if (!adminUnlocked) { toast("Admin access is required."); return; }
+      const next = $("adminPassword").value.trim();
+      if (next.length < 4) { toast("Use at least 4 characters for the password."); return; }
+      cashierPassword = next;
+      localStorage.setItem("snackpos-password", next);
+      $("loginHint").textContent = "Ask your administrator for the current password.";
+      toast("Cashier password updated.");
+    });
+    $("saveProductSettings").addEventListener("click", () => {
+      if (!adminUnlocked) { toast("Admin access is required."); return; }
+      const nameInputs = [...document.querySelectorAll("[data-name]")];
+      const nextNames = nameInputs.map(input => input.value.trim());
+      if (nextNames.some(value => !value)) { toast("Product names cannot be empty."); return; }
+      if (new Set(nextNames.map(value => value.toLocaleLowerCase())).size !== nextNames.length) { toast("Product names must be unique."); return; }
+      for (const input of document.querySelectorAll("[data-price]")) {
+        const value = Number(input.value);
+        if (!Number.isFinite(value) || value < 0) { toast("Prices must be zero or more."); return; }
+        settings.prices[input.dataset.price] = value;
+      }
+      nameInputs.forEach(input => {
+        const product = products.find(item => item.id === input.dataset.name);
+        if (product) product.name = input.value.trim();
+      });
+      for (const input of document.querySelectorAll("[data-available]")) settings.available[input.dataset.available] = input.checked;
+      persistSettings();
+      persistProducts();
+      renderAdmin();
+      renderProducts();
+      toast("Product settings saved.");
+    });
+    $("logoutButton").addEventListener("click", () => {
+      cart = {};
+      adminUnlocked = false;
+      currentCashier = "";
+      localStorage.removeItem("snackpos-cashier");
+      $("password").value = "";
+      $("posScreen").classList.add("hidden");
+      $("loginScreen").classList.remove("hidden");
+      renderCart();
+    });
+
+    if (currentCashier) enterRegister(currentCashier);
   </script>
 </body>
 </html>
